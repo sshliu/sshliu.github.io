@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>联系 | Shanshan Liu</title>
+  <meta name="description" content="Shanshan Liu 研究制度变迁如何通过文化机制影响组织中的不平等。">
+  <link rel="alternate" hreflang="en" href="../contact.html">
+  <link rel="alternate" hreflang="zh" href="contact.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="wordmark" href="index.html">Shanshan Liu</a>
+  <nav aria-label="主导航">
+    <a href="research.html">研究</a>
+    <a href="essays.html">随笔</a>
+    <a href="photography.html">影像</a>
+    <a href="contact.html" aria-current="page">联系</a>
+    <a class="lang-switch" href="../contact.html" lang="en" hreflang="en">EN</a>
+  </nav>
+</header>
+
+<main>
+  <section id="contact" class="contact-page">
+    <h1>联系</h1>
+    <p class="contact-lead">我目前住在广州。如果你也关心相近的议题，无论是想合作研究、拍纪录片，还是尝试其他艺术形式，都欢迎联系我！</p>
+    <p class="contact-email"><a href="mailto:sliu213@connect.hkust-gz.edu.cn">sliu213@connect.hkust-gz.edu.cn</a></p>
+
+    <form class="contact-form" id="contact-form" data-to="sliu213@connect.hkust-gz.edu.cn">
+      <div class="field-row">
+        <label>你的名字<input type="text" name="name" autocomplete="name"></label>
+        <label>你的邮箱<input type="email" name="from" autocomplete="email"></label>
+      </div>
+      <label>主题<input type="text" name="subject"></label>
+      <label>内容<textarea name="message" rows="7" required></textarea></label>
+      <button type="submit">写邮件</button>
+      <p class="form-note">点击后会打开你的邮件应用，内容已自动填好，确认后发送即可。</p>
+    </form>
+  </section>
+</main>
+<script>
+  // Builds an email from the form and opens it in the visitor's email app.
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var body = f.message.value;
+    var sig = [f.name.value, f.from.value].filter(Boolean).join(' / ');
+    if (sig) body += '\n\n— ' + sig;
+    window.location.href = 'mailto:' + f.dataset.to +
+      '?subject=' + encodeURIComponent(f.subject.value) +
+      '&body=' + encodeURIComponent(body);
+  });
+</script>
+
+<footer class="site-footer">
+  <p>© 2026 Shanshan Liu</p>
+</footer>
+</body>
+</html>
