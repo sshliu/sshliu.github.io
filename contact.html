@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Shanshan Liu</title>
+  <meta name="description" content="Shanshan Liu studies how institutional change shapes culture and inequality in organizations.">
+  <link rel="alternate" hreflang="en" href="contact.html">
+  <link rel="alternate" hreflang="zh" href="zh/contact.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="wordmark" href="index.html">Shanshan Liu</a>
+  <nav aria-label="Main">
+    <a href="research.html">Research</a>
+    <a href="essays.html">Essays</a>
+    <a href="photography.html">Photography</a>
+    <a href="contact.html" aria-current="page">Contact</a>
+    <a class="lang-switch" href="zh/contact.html" lang="zh" hreflang="zh">中文</a>
+  </nav>
+</header>
+
+<main>
+  <section id="contact" class="contact-page">
+    <h1>Contact</h1>
+    <p class="contact-lead"> I'm based in Guangzhou, China. If you share similar interests, whether in research, documentary filmmaking, or other creative work, I'd love to hear from you.</p>
+    <p class="contact-email"><a href="mailto:sliu213@connect.hkust-gz.edu.cn">sliu213@connect.hkust-gz.edu.cn</a></p>
+
+    <form class="contact-form" id="contact-form" data-to="sliu213@connect.hkust-gz.edu.cn">
+      <div class="field-row">
+        <label>Your name<input type="text" name="name" autocomplete="name"></label>
+        <label>Your email<input type="email" name="from" autocomplete="email"></label>
+      </div>
+      <label>Subject<input type="text" name="subject"></label>
+      <label>Message<textarea name="message" rows="7" required></textarea></label>
+      <button type="submit">Write the email</button>
+      <p class="form-note">This opens your email app with the message ready to send.</p>
+    </form>
+  </section>
+</main>
+<script>
+  // Builds an email from the form and opens it in the visitor's email app.
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var body = f.message.value;
+    var sig = [f.name.value, f.from.value].filter(Boolean).join(' / ');
+    if (sig) body += '\n\n— ' + sig;
+    window.location.href = 'mailto:' + f.dataset.to +
+      '?subject=' + encodeURIComponent(f.subject.value) +
+      '&body=' + encodeURIComponent(body);
+  });
+</script>
+
+<footer class="site-footer">
+  <p>© 2026 Shanshan Liu</p>
+</footer>
+</body>
+</html>
